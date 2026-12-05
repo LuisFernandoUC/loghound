@@ -1,0 +1,16 @@
+{
+ "filas_prueba": 120,
+ "errores": 8,
+ "errores_senalados": 4,
+ "errores_con_advertencia": 4,
+ "aciertos": 112,
+ "aciertos_senalados": 10,
+ "aciertos_con_advertencia": 10,
+ "errores_no_senalados": [
+  57,
+  61,
+  91,
+  94
+ ],
+ "criterio_senalado": "tiene alguna advertencia o la confianza no es alta"
+}
