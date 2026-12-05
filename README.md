@@ -3,7 +3,7 @@
 Proyecto semestral de Inteligencia Artificial · Track A (ML tabular) · TEC, Sede Central Cartago
 Integrantes: Luis Fernando · Fabricio Herrera
 
-Detector de bloques anómalos en logs del sistema de archivos distribuido HDFS, con un **árbol de decisión** como modelo principal, comparado contra baselines y explicado con SHAP. Este repositorio contiene la **Etapa 2** (modelado, explicabilidad y evaluación).
+Detector de bloques anómalos en logs del sistema de archivos distribuido HDFS, con un **árbol de decisión** como modelo principal, comparado contra baselines y explicado con SHAP. Este repositorio contiene la **Etapa 2** (modelado, explicabilidad y evaluación) y la **Etapa 3** (agente con tool calling, validación, ética y artículo).
 
 ## Resumen
 
@@ -26,7 +26,11 @@ Detector de bloques anómalos en logs del sistema de archivos distribuido HDFS, 
 
 ```
 notebooks/Etapa2_Modelado.ipynb   cuaderno de la Etapa 2
-src/etapa2_utils.py               carga, particiones y transformador de variables
+src/features.py                   transformador de variables (necesario para cargar el .joblib)
+src/data.py, src/train.py         datos, partición y reentrenamiento (python -m src.train)
+src/agente/                       agente: herramienta, proveedores LLM, verificador, validación
+tests/                            pruebas (python -m pytest -q)
+docs/                             agente, validación, ética y privacidad, artículo, declaración de IA
 data/                             datos (ver data/README.md)
 results/                          métricas y resultados de la búsqueda
 figures/                          curva de aprendizaje y gráficos SHAP
@@ -39,8 +43,17 @@ models/                           modelo entrenado y metadatos
 2. Descargar los datos siguiendo `data/README.md` y copiarlos a `data/`.
 3. Ejecutar `notebooks/Etapa2_Modelado.ipynb` de arriba abajo. Semilla fija: `SEED = 42`.
 
-**En Google Colab:** subir `Event_occurrence_matrix.csv` y `anomaly_label.csv` a `/content`, y ejecutar el cuaderno.
+## Etapa 3: agente
 
+```bash
+python -m src.agente.cli --texto "Bloque con E5:3 E9:3 E11:3 E26:3 E20:1"   # modo local, sin LLM
+python -m src.agente.validar                                                # escenarios y evidencia en results/
+python -m pytest -q
+```
+
+Para usar un LLM real (Claude o uno local con Ollama) ver `docs/agente.md`.
+
+**En Google Colab:** subir `Event_occurrence_matrix.csv` y `anomaly_label.csv` a `/content`, y ejecutar el cuaderno.
 
 ## Referencias
 
