@@ -25,12 +25,13 @@ Detector de bloques anómalos en logs del sistema de archivos distribuido HDFS, 
 ## Estructura
 
 ```
-notebooks/Etapa2_Modelado.ipynb   cuaderno de la Etapa 2
+notebooks/Etapa2.ipynb            cuaderno de la Etapa 2
 src/features.py                   transformador de variables (necesario para cargar el .joblib)
 src/data.py, src/train.py         datos, partición y reentrenamiento (python -m src.train)
-src/agente/                       agente: herramienta, proveedores LLM, verificador, validación
+src/agente/                       agente: herramienta, proveedores LLM, verificador, validación, demo
 tests/                            pruebas (python -m pytest -q)
-docs/                             agente, validación, ética y privacidad, artículo, declaración de IA
+docs/articulo.md                  artículo final (formato IEEE/ACM)
+docs/                             agente, validación, ética y privacidad, guía de defensa, declaración de IA
 data/                             datos (ver data/README.md)
 results/                          métricas y resultados de la búsqueda
 figures/                          curva de aprendizaje y gráficos SHAP
@@ -39,19 +40,34 @@ models/                           modelo entrenado y metadatos
 
 ## Cómo reproducirlo
 
-1. Instalar dependencias: `pip install -r requirements.txt`
+1. Crear un entorno con Python 3.11 o 3.12 e instalar dependencias:
+   ```powershell
+   py -3.12 -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt pytest
+   ```
 2. Descargar los datos siguiendo `data/README.md` y copiarlos a `data/`.
-3. Ejecutar `notebooks/Etapa2_Modelado.ipynb` de arriba abajo. Semilla fija: `SEED = 42`.
+3. Ejecutar `notebooks/Etapa2.ipynb` de arriba abajo. Semilla fija: `SEED = 42`.
 
 ## Etapa 3: agente
 
 ```bash
 python -m src.agente.cli --texto "Bloque con E5:3 E9:3 E11:3 E26:3 E20:1"   # modo local, sin LLM
-python -m src.agente.validar                                                # escenarios y evidencia en results/
-python -m pytest -q
+python -m src.agente.validar                                                # 32 escenarios y evidencia en results/
+python -m src.agente.demo                                                   # 9 consultas en lenguaje natural
+python -m pytest -q                                                         # 34 pruebas
 ```
 
-Para usar un LLM real (Claude o uno local con Ollama) ver `docs/agente.md`.
+Con un LLM real la demo deja la transcripción en `results/demo_<proveedor>.md`:
+
+```bash
+python -m src.agente.demo --proveedor anthropic   # Claude, requiere ANTHROPIC_API_KEY y pip install anthropic
+python -m src.agente.demo --proveedor openai      # LLM local con Ollama (ollama pull qwen2.5:7b)
+```
+
+Resultado con qwen2.5:7b local: 8/9 llamadas correctas, 7/7 conteos sin error, 9/9 respuestas aprobadas por el verificador (`results/demo_openai-qwen2.5_7b.md`).
+
+Detalles en `docs/agente.md`. Validación en `docs/validacion_agente.md`, ética en `docs/etica_privacidad.md`, artículo en `docs/articulo.md`.
 
 **En Google Colab:** subir `Event_occurrence_matrix.csv` y `anomaly_label.csv` a `/content`, y ejecutar el cuaderno.
 

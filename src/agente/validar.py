@@ -44,7 +44,7 @@ def _fila(esc_id, grupo, desc, out, real=None):
         "apoyo_hoja": r.get("apoyo_hoja") if r else None,
         "advertencias": ";".join(a["codigo"] for a in (r.get("advertencias") or [])) if r else "",
         "errores": ";".join(e["codigo"] for e in (r.get("errores") or [])) if r else "",
-        "error_modelo": (pred is not None and real is not None and pred != real),
+        "error_modelo": (pred is not None and real is not None and int(pred == "anomalia") != int(real)),
         "senalado": senal,
         "verificador_ok": out["verificacion"]["ok"],
         "problemas_verificador": ";".join(out["verificacion"]["problemas"]),

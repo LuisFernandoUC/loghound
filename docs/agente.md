@@ -28,6 +28,7 @@ usuario -> Agente.consultar() -> proveedor LLM -> tool_use predecir_bloque
 | `src/agente/agente.py`       | Bucle de tool calling, prompt de sistema, registro JSONL, verificador                                      |
 | `src/agente/informe.py`      | Informe determinista en español (también es la respuesta de respaldo del verificador)                      |
 | `src/agente/validar.py`      | Corre los escenarios de validación y escribe la evidencia en `results/`                                    |
+| `src/agente/demo.py`         | 9 consultas en lenguaje natural contra cualquier proveedor; transcripción y métricas en `results/demo_*`   |
 
 ## La herramienta `predecir_bloque`
 
@@ -77,6 +78,9 @@ Variables: `ANTHROPIC_MODEL`, `LLM_BASE_URL` (por defecto `http://localhost:1143
 
 - `results/agent_log.jsonl`: una línea por consulta, por invocación de la herramienta (entrada, salida, duración en ms) y por respuesta final con el veredicto del verificador.
 - `results/validacion_agente.csv`: 32 escenarios (ver `docs/validacion_agente.md`).
-- `python -m pytest -q`: 32 pruebas.
+- `results/demo_<proveedor>.md` y `.csv`: transcripción de las 9 consultas en lenguaje natural de `python -m src.agente.demo`, con llamada, argumentos, resultado, respuesta final y veredicto del verificador. El registro de esas sesiones queda en `results/demo_agent_log.jsonl`.
+- `python -m pytest -q`: 34 pruebas.
 
-**Pendiente para la entrega:** el registro que viene en el repositorio se generó con proveedores simulados y con el modo local de reglas. Para mostrar un LLM real hay que correr `src.agente.cli` con `--proveedor anthropic` u `openai` y adjuntar la captura o el video; los proveedores reales solo se han probado contra clientes simulados en las pruebas automáticas.
+**LLM real.** El proveedor `openai` se probó con qwen2.5:7b servido por Ollama en local: `results/demo_openai-qwen2.5_7b.md` (8/9 llamadas correctas, 7/7 conteos sin error, 9/9 respuestas aprobadas por el verificador). El proveedor `anthropic` solo se ha probado contra un cliente simulado.
+
+**Pendiente para la entrega:** grabar un video corto del flujo: una consulta con `python -m src.agente.cli --proveedor openai`, la línea correspondiente en `results/agent_log.jsonl` y la transcripción de la demo.

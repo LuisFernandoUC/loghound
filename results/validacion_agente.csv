@@ -1,7 +1,7 @@
 id,grupo,descripcion,real,invocaciones,estado,prediccion,prob_anomalia,confianza,apoyo_hoja,advertencias,errores,error_modelo,senalado,verificador_ok,problemas_verificador
-A01,A tipicos,Bloque normal bien clasificado (fila de prueba 0),0.0,1,ok,normal,0.0,alta,6.0,,,True,False,True,
-A02,A tipicos,Anomalia con E20 bien clasificada (fila de prueba 6),1.0,1,advertencia,anomalia,1.0,baja,3.0,BAJO_APOYO,,True,True,True,
-A03,A tipicos,Anomalia sin E20 bien clasificada (fila de prueba 3),1.0,1,ok,anomalia,1.0,alta,6.0,,,True,False,True,
+A01,A tipicos,Bloque normal bien clasificado (fila de prueba 0),0.0,1,ok,normal,0.0,alta,6.0,,,False,False,True,
+A02,A tipicos,Anomalia con E20 bien clasificada (fila de prueba 6),1.0,1,advertencia,anomalia,1.0,baja,3.0,BAJO_APOYO,,False,True,True,
+A03,A tipicos,Anomalia sin E20 bien clasificada (fila de prueba 3),1.0,1,ok,anomalia,1.0,alta,6.0,,,False,False,True,
 B01,B errores del modelo,FN contradictorio (fila de prueba 9),1.0,1,advertencia,normal,0.5,baja,4.0,BAJO_APOYO;PROBABILIDAD_BAJA,,True,True,True,
 B02,B errores del modelo,FN (fila de prueba 20),1.0,1,advertencia,normal,0.0,baja,1.0,DISCORDANCIA_MARCADOR;BAJO_APOYO,,True,True,True,
 B03,B errores del modelo,FP (fila de prueba 57),0.0,1,ok,anomalia,0.9794,alta,97.0,,,True,False,True,

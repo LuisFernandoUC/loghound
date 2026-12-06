@@ -204,3 +204,27 @@ def test_openai_compatible_contra_servidor_simulado(detector):
     assert len(out["resultados"]) == 1 and len(recibidos) == 2
     assert recibidos[0]["tools"][0]["function"]["name"] == "predecir_bloque"
     assert recibidos[1]["messages"][-1]["role"] == "tool"
+
+
+# ---------------------------------------------------------------- validacion y demo
+def test_error_modelo_compara_etiqueta_con_entero():
+    from src.agente.validar import _fila
+    def out(pred):
+        r = {"estado": "ok", "prediccion": pred, "probabilidad_anomalia": 0.0, "confianza": "alta",
+             "apoyo_hoja": 6, "advertencias": [], "errores": []}
+        return {"resultados": [r], "verificacion": {"ok": True, "problemas": []}}
+    assert _fila("X", "g", "d", out("normal"), real=0)["error_modelo"] is False
+    assert _fila("X", "g", "d", out("anomalia"), real=1)["error_modelo"] is False
+    assert _fila("X", "g", "d", out("anomalia"), real=0)["error_modelo"] is True
+
+
+def test_demo_consultas_y_conteos_esperados(detector):
+    from src.agente.demo import consultas_demo
+    qs = consultas_demo()
+    assert len(qs) == 9 and len({q[0] for q in qs}) == 9
+    sin_datos = [q for q in qs if q[3] is None]
+    assert [q[0] for q in sin_datos] == ["Q07"]          # la unica consulta sin conteos
+    # los conteos esperados de las consultas validas producen el resultado que describe cada escenario
+    q = {x[0]: x for x in qs}
+    assert detector.predecir_bloque(q["Q06"][3])["estado"] == "rechazado"
+    assert detector.predecir_bloque(q["Q03"][3])["prediccion"] == "anomalia" and q["Q03"][4] == 0
