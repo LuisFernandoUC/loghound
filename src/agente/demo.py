@@ -15,7 +15,6 @@ conteos y decidir si llama a la herramienta. Por eso sirve para medir a un LLM r
 
 Salidas (en results/, con el nombre del proveedor):
   demo_<proveedor>.md     transcripcion legible: consulta, llamada, resultado y respuesta final
-  demo_<proveedor>.csv    una fila por consulta con las metricas de arriba
   demo_agent_log.jsonl    registro de invocaciones (se agrega, no se borra)
 """
 import argparse
@@ -151,7 +150,6 @@ def main(argv=None):
                f" | verificador ok: {int(t.verificador_ok.sum())}/{len(t)} | fallos de conexion: {int(t.fallo.notna().sum())}")
     md[3:3] = [f"**Resumen.** {resumen}", ""]
     (RESULTADOS / f"demo_{etiqueta}.md").write_text("\n".join(md), encoding="utf-8")
-    t.to_csv(RESULTADOS / f"demo_{etiqueta}.csv", index=False)
     print("\n" + resumen)
     print(f"Transcripcion: results/demo_{etiqueta}.md")
     return 0
