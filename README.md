@@ -60,6 +60,9 @@ python -m src.agente.cli --texto "Bloque con E5:3 E9:3 E11:3 E26:3 E20:1"
 ollama pull qwen2.5:7b
 python -m src.agente.cli --proveedor openai --texto "Bloque con E5:3 E9:3 E11:3 E26:3 E20:1"
 ```
+1. Instalar dependencias: `pip install -r requirements.txt`
+2. Descargar los datos siguiendo `data/README.md` y copiarlos a `data/`.
+3. Ejecutar `notebooks/Etapa2.ipynb` de arriba abajo. Semilla fija: `SEED = 42`.
 
 **Con Claude:**
 
