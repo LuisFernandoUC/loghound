@@ -1,3 +1,5 @@
+Link del video: [text](https://youtu.be/kYd-cW1c7Yk)
+
 # Agente para detectar bloques anómalos en HDFS
 
 Proyecto semestral de Inteligencia Artificial · Track A · TEC, Sede Central Cartago

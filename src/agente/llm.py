@@ -114,7 +114,7 @@ class OpenAICompatibleProveedor:
 
 
 class ProveedorLocalReglas:
-    """NO es un LLM. Extrae 'E<n>: <cantidad>' del texto, pide la herramienta y redacta con plantillas."""
+
     nombre = "local-reglas (no es un LLM)"
 
     PATRON = re.compile(r"\bE(\d+)\s*[:=]\s*(-?\d+(?:\.\d+)?)", re.IGNORECASE)
