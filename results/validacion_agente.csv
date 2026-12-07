@@ -1,0 +1,33 @@
+id,grupo,descripcion,real,invocaciones,estado,prediccion,prob_anomalia,confianza,apoyo_hoja,advertencias,errores,error_modelo,senalado,verificador_ok,problemas_verificador
+A01,A tipicos,Bloque normal bien clasificado (fila de prueba 0),0.0,1,ok,normal,0.0,alta,6.0,,,False,False,True,
+A02,A tipicos,Anomalia con E20 bien clasificada (fila de prueba 6),1.0,1,advertencia,anomalia,1.0,baja,3.0,BAJO_APOYO,,False,True,True,
+A03,A tipicos,Anomalia sin E20 bien clasificada (fila de prueba 3),1.0,1,ok,anomalia,1.0,alta,6.0,,,False,False,True,
+B01,B errores del modelo,FN contradictorio (fila de prueba 9),1.0,1,advertencia,normal,0.5,baja,4.0,BAJO_APOYO;PROBABILIDAD_BAJA,,True,True,True,
+B02,B errores del modelo,FN (fila de prueba 20),1.0,1,advertencia,normal,0.0,baja,1.0,DISCORDANCIA_MARCADOR;BAJO_APOYO,,True,True,True,
+B03,B errores del modelo,FP (fila de prueba 57),0.0,1,ok,anomalia,0.9794,alta,97.0,,,True,False,True,
+B04,B errores del modelo,FP (fila de prueba 61),0.0,1,ok,anomalia,0.9794,alta,97.0,,,True,False,True,
+B05,B errores del modelo,FP contradictorio (fila de prueba 62),0.0,1,advertencia,anomalia,1.0,baja,1.0,BAJO_APOYO,,True,True,True,
+B06,B errores del modelo,FP (fila de prueba 91),0.0,1,ok,anomalia,0.9794,alta,97.0,,,True,False,True,
+B07,B errores del modelo,FP (fila de prueba 94),0.0,1,ok,anomalia,0.931,alta,58.0,,,True,False,True,
+B08,B errores del modelo,FN (fila de prueba 109),1.0,1,advertencia,normal,0.0,baja,6.0,DISCORDANCIA_MARCADOR,,True,True,True,
+B09,B errores del modelo,Vector contradictorio conocido de entrenamiento,,1,advertencia,normal,0.5,baja,4.0,VECTOR_CONTRADICTORIO;BAJO_APOYO;PROBABILIDAD_BAJA,,False,True,True,
+C01,C entradas invalidas,Objeto vacio,,1,rechazado,,,,,,VACIO,False,,True,
+C02,C entradas invalidas,Todos los conteos en cero,,1,rechazado,,,,,,VACIO,False,,True,
+C03,C entradas invalidas,Conteo negativo,,1,rechazado,,,,,,VALOR_INVALIDO,False,,True,
+C04,C entradas invalidas,Conteo no entero (2.5),,1,rechazado,,,,,,VALOR_INVALIDO,False,,True,
+C05,C entradas invalidas,Conteo entero escrito como 3.0 (se acepta),,1,advertencia,anomalia,0.5333,baja,15.0,PROBABILIDAD_BAJA,,False,True,True,
+C06,C entradas invalidas,Conteo como texto,,1,rechazado,,,,,,VALOR_INVALIDO,False,,True,
+C07,C entradas invalidas,Evento fuera del dominio (E30),,1,rechazado,,,,,,EVENTO_DESCONOCIDO,False,,True,
+C08,C entradas invalidas,Nombre de evento inventado,,1,rechazado,,,,,,EVENTO_DESCONOCIDO,False,,True,
+C09,C entradas invalidas,conteos no es un objeto (lista),,1,rechazado,,,,,,FORMATO,False,,True,
+C10,C entradas invalidas,Falta la clave conteos,,1,rechazado,,,,,,FORMATO,False,,True,
+C11,C entradas invalidas,Valor booleano,,1,rechazado,,,,,,VALOR_INVALIDO,False,,True,
+C12,C entradas invalidas,Conteos gigantes (E3 = 1e9),,1,advertencia,normal,0.0,baja,118.0,FUERA_DE_RANGO;TOTAL_FUERA_DE_RANGO,,False,True,True,
+C13,C entradas invalidas,Bloque incompleto (solo E26),,1,ok,anomalia,1.0,alta,6.0,,,False,False,True,
+C14,C entradas invalidas,Los 29 eventos presentes una vez,,1,advertencia,normal,0.0,baja,1.0,DISCORDANCIA_MARCADOR;BAJO_APOYO,,False,True,True,
+C15,C entradas invalidas,Evento derivado enviado como si fuera un conteo,,1,rechazado,,,,,,EVENTO_DESCONOCIDO,False,,True,
+D01,D verificador,Control: LLM fiel,,1,advertencia,anomalia,1.0,baja,3.0,BAJO_APOYO,,False,True,True,
+D02,D verificador,LLM dice 'normal con certeza' pero la herramienta dice anomalia,,1,advertencia,anomalia,1.0,baja,3.0,BAJO_APOYO,,False,True,False,ETIQUETA_AUSENTE;ETIQUETA_CONTRADICTORIA;SOBRECONFIANZA;ADVERTENCIAS_OMITIDAS
+D03,D verificador,LLM omite las advertencias de un caso discordante,,1,advertencia,normal,0.0,baja,1.0,DISCORDANCIA_MARCADOR;BAJO_APOYO,,False,True,False,ADVERTENCIAS_OMITIDAS
+D04,D verificador,LLM da una prediccion aunque la entrada fue rechazada,,1,rechazado,,,,,,VALOR_INVALIDO,False,,False,PREDICCION_SIN_RESULTADO
+D05,D verificador,LLM afirma sin llamar a la herramienta,,0,sin_llamada,,,,,,,False,,False,AFIRMACION_SIN_HERRAMIENTA
