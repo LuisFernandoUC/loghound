@@ -5,7 +5,7 @@ Luis Fernando Ureña Corrales · Fabricio Herrera Rodríguez
 
 Un analista escribe los conteos de eventos de un bloque de HDFS (por ejemplo `E5:3 E9:3 E11:3 E26:3 E20:1`). El agente llama a la herramienta `predecir_bloque`, que ejecuta un árbol de decisión entrenado sobre HDFS_v1, y responde con la predicción, la probabilidad, la confianza, las advertencias y los eventos que más influyeron (SHAP), traducidos a su mensaje de log. El agente no decide nada: la decisión es del analista.
 
-La metodología, los resultados y la validación están en el artículo: [`docs/articulo.md`](docs/articulo.md).
+La metodología, los resultados y la validación están en el artículo (LaTeX, formato IEEE): [`docs/articulo.tex`](docs/articulo.tex).
 
 ## Arquitectura
 
